@@ -1,0 +1,10 @@
+# Generated presentation output
+*.html
+*.pdf
+*.pptx
+
+# macOS
+.DS_Store
+
+# Node (if Marp tooling is added locally)
+node_modules/

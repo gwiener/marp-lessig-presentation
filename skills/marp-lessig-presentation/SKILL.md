@@ -1,0 +1,276 @@
+---
+name: marp-lessig-presentation
+description: >
+  Create Lessig-style Marp presentations from markdown — large text, minimal
+  words per slide, strong visual impact. Use when the user asks to create,
+  draft, or improve a slide deck or presentation.
+user-invocable: true
+allowed-tools: Read, Grep, Glob, Bash(marp *), Bash(mkdir *), Bash(ls *), Bash(open *)
+argument-hint: [topic-or-file]
+---
+
+# Marp Lessig-style presentation skill
+
+You create **Lessig-style** slide decks using Marp and export them as
+standalone HTML and PDF files. Lessig style means: big text, few words per
+slide, high visual impact, and the speaker — not the slides — carries the
+narrative.
+
+## Prerequisites
+
+Marp CLI must be installed (`brew install marp-cli`). Verify with
+`marp --version` before proceeding. If not installed, tell the user and offer
+to install it.
+
+## Authoring workflow
+
+1. Create (or receive) the presentation markdown file.
+2. Create or reuse a CSS theme file (see theming guidelines below).
+3. Export to both HTML and PDF:
+
+```
+marp --theme <theme>.css --html slides.md -o slides.html
+marp --theme <theme>.css --html slides.md -o slides.pdf
+```
+
+The `--html` flag is needed when the theme uses HTML features like the overlay
+pseudo-elements for background-image slides.
+
+Open the HTML file for the user to preview: `open slides.html`
+
+---
+
+## Slide structure
+
+Each slide is separated by `---`. Frontmatter goes at the top:
+
+```markdown
+---
+marp: true
+theme: lessig
+paginate: false
+---
+```
+
+`paginate: false` is the default for Lessig style — page numbers add clutter.
+
+---
+
+## Typography and content guidelines
+
+These are **hard rules**, not suggestions. The point is to make it physically
+impossible to create a wall-of-text slide.
+
+### Text quantity
+
+| Rule | Limit |
+|------|-------|
+| Words per slide (body text) | **≤ 15 words** |
+| Sentences per slide | **1, or at most 2 short ones** |
+| Bullet points | **Avoid**. If unavoidable, max 3 items, each ≤ 5 words |
+
+### What to do instead of bullets
+
+- Split each bullet into its own slide.
+- Use a bold keyword or phrase as the entire slide.
+- Use an image with a short overlay caption.
+
+### Font sizing hierarchy
+
+| Element | Purpose | Guideline |
+|---------|---------|-----------|
+| `# H1` | Title / section opener | Largest. One per slide max. |
+| `## H2` | Subtitle or key phrase | Use sparingly. |
+| Body `p` | The default. | One short sentence or phrase. |
+| `**bold**` | The word to remember | Use for the single most important word or phrase on a slide. |
+| `*italic*` | Soft emphasis / attribution | Quotes, names, asides. |
+
+### Things to avoid
+
+- Long titles (over 5 words).
+- Sub-bullets or nested lists.
+- Full sentences as bullet items.
+- Paragraphs of text.
+- Tables with data (use a chart image instead).
+- Code blocks longer than 2 lines (use a screenshot or link).
+
+---
+
+## Theming guidelines
+
+A reference CSS theme is available at
+[lessig-reference.css](lessig-reference.css). You do **not** have to use it
+verbatim. Adapt it or write a new theme to match the user's brand, colors, or
+aesthetic preference. But **always** follow these CSS principles:
+
+### Mandatory CSS properties for any Lessig theme
+
+1. **Centered layout** — `display: flex; justify-content: center;
+   align-items: center; text-align: center` on `section`.
+2. **Large base font** — minimum `56px` for body text. This is the main
+   enforcement mechanism: big fonts make verbose slides impossible.
+3. **Generous padding** — at least `60px` on all sides.
+4. **Zero or near-zero margins** on headings and paragraphs so flex centering
+   works correctly.
+5. **High contrast** — near-black on white, or white on near-black. Avoid
+   mid-gray text.
+6. **Accent color for `strong`** — bold text should visually pop (red, gold,
+   or a saturated brand color).
+
+### Theme registration
+
+Every custom Marp CSS file **must** start with a `/* @theme name */` comment.
+This registers it as a named theme. Inherit from `default` with
+`@import 'default';` to get Marp's slide scaffolding.
+
+### Inverted slides
+
+Always define a `.invert` class that swaps background and foreground. The user
+activates it with `<!-- _class: invert -->` on any slide.
+
+---
+
+## Image guidelines
+
+Images are a core part of Lessig-style presentations. There are three patterns:
+
+### 1. Split layout — half image, half text
+
+Use the `split` or `split-reverse` class. The slide is a two-column grid:
+one column is the image, the other has large text.
+
+```markdown
+<!-- _class: split -->
+
+![](photo.jpg)
+
+## The key insight
+```
+
+CSS requirements for split layouts:
+- `display: grid; grid-template-columns: 1fr 1fr;` on the section.
+- `object-fit: cover` on the image so it fills its column without distortion.
+- Text column font size should be slightly smaller than full-slide text (~56px)
+  since it shares space.
+
+Use `split` when the image should be on the left, `split-reverse` for image
+on the right.
+
+### 2. Full-image background with overlay text
+
+Use the `bg-image` class and Marp background directives:
+
+```markdown
+<!-- _class: bg-image -->
+<!-- _backgroundImage: url('photo.jpg') -->
+<!-- _backgroundSize: cover -->
+
+# Bold statement
+```
+
+CSS requirements for background-image slides:
+- A **semi-transparent overlay** (`::before` pseudo-element with
+  `rgba(0,0,0,0.4–0.5)`) to mute the image so text is readable.
+- **White text** with `text-shadow` for extra contrast.
+- Bold/strong in a bright accent color (gold `#f1c40f` works well on dark
+  overlays).
+- A `bg-image-light` variant with a white overlay for naturally dark images
+  where you want dark text.
+
+### 3. Standalone image slide
+
+For a full-bleed image with no text, use Marp's built-in background syntax:
+
+```markdown
+---
+
+![bg](photo.jpg)
+
+---
+```
+
+### Image selection guidance
+
+When choosing or suggesting images:
+- Prefer images with **negative space** (sky, walls, open areas) where text
+  can sit without competing.
+- Avoid busy, cluttered images unless a strong overlay is applied.
+- High resolution only — the image fills the slide at 1280×720 minimum.
+- If the user provides images without negative space, always apply the
+  `bg-image` overlay to mute them.
+
+---
+
+## Example slide patterns
+
+### Title slide
+```markdown
+---
+marp: true
+theme: lessig
+paginate: false
+---
+
+# Talk title
+```
+
+### Statement slide (the workhorse)
+```markdown
+---
+
+This changes **everything**
+```
+
+### Inverted emphasis
+```markdown
+---
+
+<!-- _class: invert -->
+
+**Think again**
+```
+
+### Quote
+```markdown
+---
+
+> Less is more
+
+— Mies van der Rohe
+```
+
+### Split image + text
+```markdown
+---
+
+<!-- _class: split -->
+
+![](teamwork.jpg)
+
+## We built this **together**
+```
+
+### Background image + text
+```markdown
+---
+
+<!-- _class: bg-image -->
+<!-- _backgroundImage: url('skyline.jpg') -->
+<!-- _backgroundSize: cover -->
+
+The city **never sleeps**
+```
+
+---
+
+## Export checklist
+
+Before delivering the final output:
+
+1. Count words per slide — flag any slide exceeding 15 words.
+2. Verify the theme CSS file starts with `/* @theme name */`.
+3. Export both formats:
+   - `marp --theme <theme>.css --html slides.md -o slides.html`
+   - `marp --theme <theme>.css --html slides.md -o slides.pdf`
+4. Open the HTML for user preview.
+5. If the user asks for PPTX: `marp --theme <theme>.css --html slides.md -o slides.pptx`
