@@ -201,6 +201,26 @@ When choosing or suggesting images:
 
 ---
 
+## Diagrams (shapes & arrows)
+
+When a slide needs to convey a **flow or a set of relations** visually — not just
+a single image — use a hand-authored inline SVG diagram. These are
+theme-conformant (same font, bold lines, accent, auto light/`invert`) and
+deliberately minimal: small, layered, ≤ 9 nodes.
+
+**Before building any diagram, read [diagrams.md](diagrams.md)** and follow it
+exactly: the grid-and-anchor authoring method, the solid-`edge`
+vs dotted-`link` conventions, the diagram hard-rules, and — required — the
+**render-read-fix loop** (render the slide to PNG, read it, check it against the
+acceptance checklist, fix, repeat). A diagram is not done until it passes that
+checklist in the rendered image. The `svg.diagram` styling tokens already live
+in `lessig-reference.css`.
+
+If the content cannot be expressed as a mostly-layered flow of ≤ 9 nodes, don't
+force it — tell the user and discuss an alternative.
+
+---
+
 ## Example slide patterns
 
 ### Title slide

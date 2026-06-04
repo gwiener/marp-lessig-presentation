@@ -194,3 +194,37 @@ section.bg-image-light > * {
   position: relative;
   z-index: 1;
 }
+
+/* ---------------------------------------------------------------------------
+   Diagrams: theme-conformant inline SVG (shapes & arrows).
+   Colors use `currentColor`, so a diagram inherits the slide's text color and
+   auto-adapts to `.invert` with NO second render. Arrowheads use
+   `fill: context-stroke` so each head matches its edge's color.
+   Each diagram SVG must include the standard <marker id="arrow"> in its <defs>
+   (the shared id is intentional and safe — the marker is identical everywhere).
+   See diagrams.md for the authoring method, conventions, and checklist.
+   --------------------------------------------------------------------------- */
+section svg.diagram {
+  width: 100%;
+  max-height: 78vh;
+  color: inherit;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  overflow: visible;
+}
+
+/* Nodes: unfilled rounded rectangles, bold outline */
+svg.diagram .node        { fill: none; stroke: currentColor; stroke-width: 4; }
+svg.diagram .node.accent { stroke: #c0392b; }
+
+/* Labels: centered, bold, inherit slide color */
+svg.diagram text         { fill: currentColor; font-weight: 600; text-anchor: middle; dominant-baseline: middle; }
+svg.diagram text.accent  { fill: #c0392b; }
+
+/* Edges: solid + arrowhead = flow / "both happen". */
+svg.diagram .edge        { fill: none; stroke: currentColor; stroke-width: 4; marker-end: url(#arrow); }
+
+/* Links: dotted + no arrowhead = "is one of" / inheritance-style alternatives. */
+svg.diagram .link        { fill: none; stroke: currentColor; stroke-width: 4; stroke-dasharray: 3 6; }
+
+/* Arrowhead inherits the referencing edge's stroke color (Chromium/marp). */
+svg.diagram marker path  { fill: context-stroke; stroke: none; }

@@ -13,6 +13,9 @@ polished **HTML** deck and a **PDF** ready to present.
 
 - **Lessig aesthetic out of the box** — oversized type, minimal text, full-bleed
   imagery, strong contrast.
+- **On-theme diagrams** — minimal shapes-and-arrows flows that match the deck's
+  font, line weight, and accent color (and adapt to dark slides), for showing a
+  process or a set of relations at a glance.
 - **Plain-markdown source** — your deck is a single readable `.md` file you can
   edit, diff, and version-control.
 - **HTML + PDF export** — present from the browser or hand off a PDF.
@@ -44,6 +47,8 @@ Just ask Claude in natural language — for example:
 > Turn `notes.md` into a presentation.
 
 > Draft a 10-slide talk on why open formats matter, then export it to PDF.
+
+> Add a slide with a diagram of the flow: file → process → spec → recommendations.
 
 Claude will draft the slides, apply the theme, and export the deck for you to
 preview.

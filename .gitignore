@@ -2,6 +2,9 @@
 *.html
 *.pdf
 *.pptx
+*.png
+# ...but keep any committed reference/asset images
+!**/assets/*.png
 
 # macOS
 .DS_Store

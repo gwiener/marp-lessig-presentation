@@ -14,7 +14,8 @@ without restructuring.
 ├── skills/
 │   └── marp-lessig-presentation/
 │       ├── SKILL.md                     # the skill definition (frontmatter + instructions)
-│       └── lessig-reference.css         # reference Lessig-style Marp theme
+│       ├── lessig-reference.css         # reference Lessig-style Marp theme (incl. svg.diagram tokens)
+│       └── diagrams.md                  # on-demand reference: inline-SVG diagram method, conventions, checklist
 ├── README.md                            # END-USER facing (GitHub landing page) — keep dev details out
 ├── CLAUDE.md                            # this file — dev/technical notes
 └── .gitignore
@@ -55,7 +56,15 @@ the symlink and let the plugin system own it.
 - `SKILL.md` frontmatter drives discovery: `name`, `description` (include "use
   when…" triggers), `user-invocable`, `allowed-tools`, `argument-hint`.
 - `allowed-tools` is least-privilege — only the Bash globs the skill actually
-  needs (`marp *`, `mkdir *`, `ls *`, `open *`). Widen deliberately.
+  needs (`marp *`, `mkdir *`, `ls *`, `open *`). Widen deliberately. Note the
+  diagram render-read-fix loop needs no new tools: it renders with `marp` and
+  inspects the PNG with `Read`, both already granted.
+- **Progressive disclosure:** `SKILL.md` stays lean and is always loaded; deep
+  references live in sibling files pulled in on demand. `diagrams.md` is loaded
+  only when a deck needs a diagram (`SKILL.md` points to it). Keep detailed
+  method/checklist material there, not in `SKILL.md`. The diagram *styling* lives
+  in `lessig-reference.css` (`svg.diagram` tokens) — keep style in the CSS and
+  method in `diagrams.md`; don't duplicate.
 - Generated decks (`*.html`, `*.pdf`, `*.pptx`) are gitignored — keep the repo to
   source (skill + theme) only.
 - README.md is the public GitHub landing page: user-facing only. Anything
