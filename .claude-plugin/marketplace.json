@@ -1,0 +1,26 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "marp-lessig-presentation",
+  "description": "Lessig-style Marp presentations from markdown — large text, minimal words per slide, strong visual impact.",
+  "owner": {
+    "name": "Guy Wiener",
+    "email": "wiener.guy@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "marp-lessig-presentation",
+      "description": "Create Lessig-style Marp presentations from markdown — large text, minimal words per slide, strong visual impact.",
+      "author": {
+        "name": "Guy Wiener"
+      },
+      "category": "productivity",
+      "source": {
+        "source": "github",
+        "repo": "gwiener/marp-lessig-presentation",
+        "ref": "main",
+        "sha": "83e188ffdd6918000ca5abe466de35df7d792c78"
+      },
+      "homepage": "https://github.com/gwiener/marp-lessig-presentation"
+    }
+  ]
+}

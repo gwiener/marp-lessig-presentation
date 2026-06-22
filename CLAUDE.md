@@ -10,12 +10,14 @@ without restructuring.
 ```
 .
 ├── .claude-plugin/
-│   └── plugin.json                      # plugin manifest (name, version, description, author, keywords)
+│   ├── plugin.json                      # plugin manifest (name, version, description, author, keywords)
+│   └── marketplace.json                 # marketplace catalog (source, sha pin, category, homepage)
 ├── skills/
 │   └── marp-lessig-presentation/
 │       ├── SKILL.md                     # the skill definition (frontmatter + instructions)
-│       ├── lessig-reference.css         # reference Lessig-style Marp theme (incl. svg.diagram tokens)
-│       └── diagrams.md                  # on-demand reference: inline-SVG diagram method, conventions, checklist
+│       ├── lessig-reference.css         # reference Lessig-style Marp theme (incl. svg.diagram + svg.chart tokens)
+│       ├── diagrams.md                  # on-demand reference: inline-SVG diagram method, conventions, checklist
+│       └── charts.md                    # on-demand reference: inline-SVG data-chart method (Tier 1), conventions, checklist
 ├── README.md                            # END-USER facing (GitHub landing page) — keep dev details out
 ├── CLAUDE.md                            # this file — dev/technical notes
 └── .gitignore
@@ -60,30 +62,51 @@ the symlink and let the plugin system own it.
   diagram render-read-fix loop needs no new tools: it renders with `marp` and
   inspects the PNG with `Read`, both already granted.
 - **Progressive disclosure:** `SKILL.md` stays lean and is always loaded; deep
-  references live in sibling files pulled in on demand. `diagrams.md` is loaded
-  only when a deck needs a diagram (`SKILL.md` points to it). Keep detailed
-  method/checklist material there, not in `SKILL.md`. The diagram *styling* lives
-  in `lessig-reference.css` (`svg.diagram` tokens) — keep style in the CSS and
-  method in `diagrams.md`; don't duplicate.
+  references live in sibling files pulled in on demand. `diagrams.md` and
+  `charts.md` are each loaded only when a deck needs that capability (`SKILL.md`
+  points to them). Keep detailed method/checklist material there, not in
+  `SKILL.md`. The *styling* lives in `lessig-reference.css` (`svg.diagram` /
+  `svg.chart` tokens) — keep style in the CSS and method in the `.md`; don't
+  duplicate. Note one deliberate split for charts: text positioning
+  (`text-anchor`/`dominant-baseline`) stays in the chart *markup*, not the CSS,
+  because a CSS rule would override the per-element presentation attribute and
+  chart text alignment genuinely varies by type.
 - Generated decks (`*.html`, `*.pdf`, `*.pptx`) are gitignored — keep the repo to
   source (skill + theme) only.
 - README.md is the public GitHub landing page: user-facing only. Anything
   technical/dev-oriented belongs here in CLAUDE.md.
 
-## Publishing as a plugin / marketplace (future)
+## Publishing as a plugin / marketplace
 
-A marketplace is a repo with `.claude-plugin/marketplace.json` listing one or
-more plugins. To publish this one:
+Both `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` are in
+place. Users install from GitHub with:
 
-1. Add `.claude-plugin/marketplace.json` referencing this plugin (verify the
-   current field schema against Claude Code plugin docs before relying on it).
-2. Push to GitHub.
-3. Users install with:
+```
+/plugin marketplace add gwiener/marp-lessig-presentation
+/plugin install marp-lessig-presentation
+```
+
+### Releasing a new version
+
+When a full feature is complete and ready to ship:
+
+1. Bump `version` in `.claude-plugin/plugin.json` (semver — e.g. `0.2.0`).
+2. Commit and push the changes.
+3. Tag the release commit:
+   ```sh
+   git tag v<version>
+   git push origin v<version>
    ```
-   /plugin marketplace add <github-owner>/<repo>
-   /plugin install marp-lessig-presentation
-   ```
-4. Bump `version` in `.claude-plugin/plugin.json` on each release.
+4. Update `.claude-plugin/marketplace.json`:
+   - Set `source.ref` to the new tag (e.g. `"v0.2.0"`).
+   - Set `source.sha` to the exact commit SHA of that tag:
+     ```sh
+     git rev-parse v<version>
+     ```
+5. Commit and push the updated `marketplace.json`.
+
+The `sha` pin is what gives users reproducible installs — keep it in sync with
+`ref` on every release. Never update only one of the two.
 
 ## Testing a change
 

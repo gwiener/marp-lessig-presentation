@@ -34,7 +34,7 @@ polished **HTML** deck and a **PDF** ready to present.
 Install via the Claude Code plugin marketplace:
 
 ```
-/plugin marketplace add guyw/marp-lessig-presentation
+/plugin marketplace add gwiener/marp-lessig-presentation
 /plugin install marp-lessig-presentation
 ```
 
