@@ -228,3 +228,47 @@ svg.diagram .link        { fill: none; stroke: currentColor; stroke-width: 4; st
 
 /* Arrowhead inherits the referencing edge's stroke color (Chromium/marp). */
 svg.diagram marker path  { fill: context-stroke; stroke: none; }
+
+/* ---------------------------------------------------------------------------
+   Charts: theme-conformant inline SVG for numerical data. Same currentColor
+   mechanism as diagrams — bars, lines, and labels inherit the slide's text
+   color and flip automatically on `.invert` with NO second render. The one
+   bar/point/line that carries the message gets `.accent` (theme red); the rest
+   stay neutral. Lessig charts are deliberately minimal: direct value labels (no
+   axis scales or legends), no gridlines, at most one baseline.
+   Note: positioning of <text> (text-anchor, dominant-baseline) lives in the
+   markup, not here — it genuinely varies by chart type — so CSS keeps only
+   color/weight/opacity. See charts.md for the data->geometry method.
+   --------------------------------------------------------------------------- */
+section svg.chart {
+  width: 100%;
+  max-height: 78vh;
+  color: inherit;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  overflow: visible;
+}
+
+/* Bars: solid fill in slide color; the key bar in accent red. */
+svg.chart .bar          { fill: currentColor; }
+svg.chart .bar.accent   { fill: #c0392b; }
+
+/* Line series: thick stroke, no fill, rounded joins; key series/point accent. */
+svg.chart .line         { fill: none; stroke: currentColor; stroke-width: 6;
+                          stroke-linecap: round; stroke-linejoin: round; }
+svg.chart .line.accent  { stroke: #c0392b; }
+svg.chart .point        { fill: currentColor; stroke: none; }
+svg.chart .point.accent { fill: #c0392b; }
+
+/* Single baseline / axis — muted and thin. No gridlines by design. */
+svg.chart .axis         { stroke: currentColor; stroke-width: 3; opacity: 0.35; }
+
+/* Proportion track + fill for a single-stat bar. */
+svg.chart .track        { fill: currentColor; opacity: 0.15; }
+svg.chart .fill         { fill: #c0392b; }
+
+/* Labels: value (on/above marks) bold; category (axis) lighter. Both inherit
+   the slide color; an accented value matches the accent mark. */
+svg.chart text          { fill: currentColor; font-family: inherit; }
+svg.chart .value        { font-weight: 700; }
+svg.chart .value.accent { fill: #c0392b; }
+svg.chart .label        { font-weight: 400; opacity: 0.75; }

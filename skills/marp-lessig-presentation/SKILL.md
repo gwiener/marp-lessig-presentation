@@ -221,6 +221,32 @@ force it — tell the user and discuss an alternative.
 
 ---
 
+## Charts (numerical data)
+
+When a slide needs to make a point from **numbers** — a comparison, a trend, a
+single proportion — use a hand-authored inline SVG chart. Same mechanism as
+diagrams: theme-conformant (font, contrast, accent, auto light/`invert`) and
+deliberately minimal. The aim is the opposite of a default plotting-tool chart:
+**big, high-contrast, the strong number jumps out** — direct value labels, no
+gridlines, no legend, one accent mark.
+
+Reach for this whenever the user supplies data (or a data table) and a chart
+would land harder than text — and note the rule above already says to use a
+chart instead of a data table.
+
+**Before building any chart, read [charts.md](charts.md)** and follow it exactly:
+the data→pixel mapping method, the supported types (column/bar, line,
+single-stat), the Lessig chart principles, the hard-rules, and — required — the
+same **render-read-fix loop** as diagrams (render to PNG, read it, check the
+acceptance checklist, fix, repeat). The `svg.chart` styling tokens already live
+in `lessig-reference.css`.
+
+This is **Tier 1** — the minimal chart that makes one point. If the data can't be
+reduced to a handful of values (dense scatter, distributions, many series),
+don't force it into hand-authored SVG — tell the user and discuss an alternative.
+
+---
+
 ## Example slide patterns
 
 ### Title slide
