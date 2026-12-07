@@ -123,10 +123,27 @@ Every custom Marp CSS file **must** start with a `/* @theme name */` comment.
 This registers it as a named theme. Inherit from `default` with
 `@import 'default';` to get Marp's slide scaffolding.
 
-### Inverted slides
+### Emphasis slides: prefer `tint`, reserve `invert`
 
-Always define a `.invert` class that swaps background and foreground. The user
-activates it with `<!-- _class: invert -->` on any slide.
+Every theme defines two emphasis classes:
+
+| Class | Look | When to use |
+|-------|------|-------------|
+| `tint` | Soft tint of the accent behind the same dark text | **Default emphasis.** Use it whenever a slide should stand out. |
+| `invert` | Full swap to light-on-dark | **Only when the user explicitly asks for stronger stress** (e.g. "make this slide really hit", "use inverted slides"). |
+
+**Rule:** use `<!-- _class: tint -->` for emphasis, not `invert`. The
+black/white flash of a full inversion between neighboring slides is harsh, and
+it gets worse each time it repeats. Use `invert` only when the user asks for
+more stress than a tint gives, or asks for inversion by name. Even then, use it
+on one or two slides per deck at most.
+
+CSS requirements:
+- `.tint` changes **only the background**: a light, low-saturation tint of the
+  accent color (the reference theme uses `#f8ece8`). Text and accent colors stay
+  the same, so contrast stays high and diagrams/charts need no changes.
+- `.invert` swaps background and foreground and may brighten the accent so it
+  stays readable on dark.
 
 ---
 
@@ -267,7 +284,16 @@ paginate: false
 This changes **everything**
 ```
 
-### Inverted emphasis
+### Emphasis (default: tint)
+```markdown
+---
+
+<!-- _class: tint -->
+
+**Think again**
+```
+
+### Strong emphasis (only when explicitly requested)
 ```markdown
 ---
 
@@ -314,9 +340,11 @@ The city **never sleeps**
 Before delivering the final output:
 
 1. Count words per slide — flag any slide exceeding 15 words.
-2. Verify the theme CSS file starts with `/* @theme name */`.
-3. Export both formats:
+2. Check emphasis: every emphasized slide uses `tint`, unless the user asked
+   for stronger stress. Change any unrequested `invert` to `tint`.
+3. Verify the theme CSS file starts with `/* @theme name */`.
+4. Export both formats:
    - `marp --theme <theme>.css --html slides.md -o slides.html`
    - `marp --theme <theme>.css --html slides.md -o slides.pdf`
-4. Open the HTML for user preview.
-5. If the user asks for PPTX: `marp --theme <theme>.css --html slides.md -o slides.pptx`
+5. Open the HTML for user preview.
+6. If the user asks for PPTX: `marp --theme <theme>.css --html slides.md -o slides.pptx`

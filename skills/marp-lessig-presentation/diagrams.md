@@ -8,8 +8,9 @@ Diagrams are **hand-authored inline SVG**, embedded directly in the slide
 markdown. No diagramming tool, no extra dependency — Marp already renders inline
 SVG because the deck is exported with `--html`. The look is governed by the
 `svg.diagram` tokens in the theme CSS (see `lessig-reference.css`), so a diagram
-matches the deck's font, line weight, contrast, and accent automatically — and
-flips correctly on `<!-- _class: invert -->` slides with no extra work.
+matches the deck's font, line weight, contrast, and accent automatically. It
+works unchanged on `tint` slides and flips correctly on
+`<!-- _class: invert -->` slides with no extra work.
 
 This is **Tier 1**: deliberately limited to small, layered diagrams. It is not a
 general graph tool. If a diagram cannot be expressed as a mostly-layered flow of

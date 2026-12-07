@@ -9,8 +9,8 @@ Charts are **hand-authored inline SVG**, embedded directly in the slide markdown
 Python, no extra dependency: Marp already renders inline SVG because the deck is
 exported with `--html`. The look is governed by the `svg.chart` tokens in the
 theme CSS (see `lessig-reference.css`), so a chart matches the deck's font,
-contrast, and accent automatically — and flips correctly on
-`<!-- _class: invert -->` slides with no second version.
+contrast, and accent automatically. It works unchanged on `tint` slides and
+flips correctly on `<!-- _class: invert -->` slides with no second version.
 
 This is **Tier 1**: deliberately limited to the *minimal chart that makes one
 point*. It is not a general plotting library. A Lessig chart is never a dense

@@ -1,6 +1,6 @@
 {
   "name": "marp-lessig-presentation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Create Lessig-style Marp presentations from markdown — large text, minimal words per slide, strong visual impact.",
   "author": {
     "name": "Guy Wiener"

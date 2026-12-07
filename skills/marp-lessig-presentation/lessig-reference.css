@@ -74,7 +74,17 @@ section blockquote {
 }
 
 /* ---------------------------------------------------------------------------
-   Inverted (dark) slide: <!-- _class: invert -->
+   Tinted emphasis slide (DEFAULT emphasis): <!-- _class: tint -->
+   A soft, warm tint of the accent behind the same dark text. Marks a slide as
+   "this one matters" without the jarring flash of a full inversion. Text color
+   is unchanged, so diagrams/charts (currentColor) need no adaptation.
+   --------------------------------------------------------------------------- */
+section.tint {
+  background: #f8ece8;
+}
+
+/* ---------------------------------------------------------------------------
+   Inverted (dark) slide — STRONG emphasis, use sparingly: <!-- _class: invert -->
    --------------------------------------------------------------------------- */
 section.invert {
   background: #1a1a1a;
