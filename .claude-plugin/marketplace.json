@@ -17,8 +17,8 @@
       "source": {
         "source": "github",
         "repo": "gwiener/marp-lessig-presentation",
-        "ref": "main",
-        "sha": "83e188ffdd6918000ca5abe466de35df7d792c78"
+        "ref": "v0.2.0",
+        "sha": "cd1bfe1e4a7d52ba51d21ae25f2c1304aa9a9878"
       },
       "homepage": "https://github.com/gwiener/marp-lessig-presentation"
     }
